@@ -31,7 +31,7 @@ class Musician:
 
     def set_age(self, age):
         if age <= 0:
-            print("XD")
+            print("Вік має бути більше нуля")
         else:
             self.__age = age
 
@@ -42,10 +42,16 @@ class Musician:
             self.__genre = genre
 
     def __del__(self):
-        print(f"Музиканта: {self.__name}, жанр: {self.__genre}, вік: {self.__age}, гонорар: {self.__fee} видалено")
+        print(
+            f"Музиканта: {self.__name}, жанр: {self.__genre}, "
+            f"вік: {self.__age}, гонорар: {self.__fee} видалено"
+        )
 
     def show_info(self):
-        print(f"Музикант: {self.__name}, жанр: {self.__genre}, вік: {self.__age}, гонорар: {self.__fee}")
+        print(
+            f"Музикант: {self.__name}, жанр: {self.__genre}, "
+            f"вік: {self.__age}, гонорар: {self.__fee}"
+        )
 
 
 class MusicFestival:
@@ -71,7 +77,7 @@ class MusicFestival:
             self.__max_budget = max_budget
 
     def get_musicians(self):
-        return self.__musicians
+        return self.__musicians.copy()
 
     def set_musicians(self, musicians):
         self.__musicians = []
@@ -114,7 +120,6 @@ class MusicFestival:
 g1 = Musician("Гурт 1", 5000, 10, "Рок")
 g2 = Musician("Гурт 2", 4000, 8, "Поп")
 g3 = Musician("Гурт 3", 3000, 5, "Фанк")
-
 
 fest = MusicFestival(16000, [g1, g2, g3])
 
